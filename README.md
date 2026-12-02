@@ -2,14 +2,15 @@
 
 **Experimental core for evidence-driven autonomous AI workflows.**
 
-LFS Aurora is being developed as a self-hosted orchestration platform for local and remote AI models. This initial source release extracts the evidence-validation and resource-admission components from the existing experimental Aurora runtime. It is not yet a standalone agent platform or a production-ready scheduler.
+LFS Aurora is being developed as a self-hosted orchestration platform for local and remote AI models. The public core includes extracted evidence-validation and resource-admission helpers, plus a standalone job-state prototype. It is not yet a complete agent platform or production-ready scheduler.
 
 ## What is included
 
 - `evidence_chain.py`: SHA-256 integrity checks that bind a verification record to the model artifact, run identity and verifier version. Stale or modified evidence is rejected.
 - `work_evidence.py`: scoped artifact inspection and a basic evidence-record gate. An evidence record is not by itself proof that work was performed.
 - `vm_resource_guard.py`: Linux host-memory and vCPU admission checks for laboratory workloads. It does not reserve resources or start virtual machines.
-- Unit tests for valid, stale and altered verification records, and artifact-scope checks.
+- `job_scheduler.py`: immutable job state transitions, bounded retries, explicit terminal states and versioned JSON snapshots.
+- Unit tests for evidence integrity, artifact scope and job lifecycle.
 
 ## Run locally
 
@@ -19,13 +20,30 @@ Requires Python 3.9+ on Linux (standard library only). No API keys, model weight
 python3 -m unittest discover -v
 ```
 
+## Job lifecycle example
+
+```python
+from job_scheduler import Job
+
+job = Job("integration-test", max_retries=1).start()
+job = job.fail()  # retryable failure returns it to QUEUED
+job = job.start().succeed()
+snapshot = job.to_json()
+assert Job.from_json(snapshot) == job
+```
+
+The caller controls execution and storage. This module does not run commands,
+schedule concurrent workers, reserve resources, or provide crash-safe storage.
+A restored RUNNING job needs an explicit recovery decision; it is not retried
+automatically, avoiding silent duplicate execution.
+
 ## Security and limitations
 
 Run records and artifact paths must come from trusted local inputs. SHA-256 integrity checks are not signatures or proof of authorship. The initial helpers are intended for bounded local artifacts, not arbitrary untrusted paths or large files. The deployed Aurora scheduler, model manager, private infrastructure configuration, task journals, credentials and model weights are deliberately excluded.
 
 ## Roadmap
 
-1. Portable job scheduler with bounded retries and resource limits.
+1. Extend the job-state prototype with durable storage, resource limits and a distributed worker interface.
 2. Model adapters and explicit operator approval boundaries.
 3. Independent review, reproducible verification and durable recovery.
 4. Deployment documentation and integration tests.
