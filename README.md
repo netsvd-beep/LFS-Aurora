@@ -41,6 +41,29 @@ automatically, avoiding silent duplicate execution.
 
 Run records and artifact paths must come from trusted local inputs. SHA-256 integrity checks are not signatures or proof of authorship. The initial helpers are intended for bounded local artifacts, not arbitrary untrusted paths or large files. The deployed Aurora scheduler, model manager, private infrastructure configuration, task journals, credentials and model weights are deliberately excluded.
 
+## Integration roadmap and LFS MCP
+
+LFS MCP is a separate, privately deployed infrastructure control plane for
+authorized node operations and project maintenance. It has been used by
+an external AI development assistant to inspect the development environment,
+run tests and verify repository updates. This does not establish autonomous
+tool execution by Aurora itself. The control-plane implementation and
+deployment details are not included in this repository.
+
+| Integration | Current status | Intended capability |
+| --- | --- | --- |
+| LFS MCP | External assistant workflow demonstrated | Scoped infrastructure operations, job status and verified results |
+| Gmail | MCP discovery and offline authorization experiments | Authorized search, thread reading and draft preparation |
+| Google Drive | MCP discovery and synthetic workspace tests | Authorized file search, document reading and draft editing |
+| GitHub | Assisted development and remote commit verification demonstrated | Scoped repository workflows and reviewed publication |
+
+Authenticated Gmail and Drive access from Aurora, autonomous connector
+execution and end-to-end authorization are not yet verified. Sending,
+sharing and publication require explicit authorization; retrieved content
+is untrusted data. The intended architecture separates model intent,
+authorization, execution and independent result verification. No credentials,
+private endpoints or deployment configuration are distributed here.
+
 ## Roadmap
 
 1. Extend the job-state prototype with durable storage, resource limits and a distributed worker interface.
