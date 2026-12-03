@@ -60,3 +60,8 @@ positions explicitly. It rejects mixed scopes and invalid ordering before
 selection. It does not authenticate users, retrieve history, summarize,
 or guarantee semantic recall. Independent LFS Aurora implementation,
 informed by the general idea of non-destructive context compaction.
+
+`history_recall.py` adds bounded lexical recall of older complete turns,
+prioritizing query overlap and then recency, while preserving the newest
+turn if it fits. Returned positions identify recalled and omitted turns.
+This is not semantic retrieval or a guarantee of correction precedence.
