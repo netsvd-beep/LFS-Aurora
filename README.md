@@ -51,3 +51,12 @@ Run records and artifact paths must come from trusted local inputs. SHA-256 inte
 ## License and attribution
 
 MIT. The original Agora copyright and license notice are preserved in LICENSE. The Aurora extensions are part of the LFS Aurora project. Upstream: https://github.com/newo-ether/Agora . This repository is a small extracted core, not the complete upstream project or the complete deployed Aurora system.
+
+### Experimental dialogue context selection
+
+`context_budget.py` selects a contiguous suffix of complete conversation
+turns under a caller-supplied rendered-token budget and returns omitted
+positions explicitly. It rejects mixed scopes and invalid ordering before
+selection. It does not authenticate users, retrieve history, summarize,
+or guarantee semantic recall. Independent LFS Aurora implementation,
+informed by the general idea of non-destructive context compaction.
