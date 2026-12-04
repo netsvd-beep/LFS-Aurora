@@ -88,3 +88,9 @@ informed by the general idea of non-destructive context compaction.
 prioritizing query overlap and then recency, while preserving the newest
 turn if it fits. Returned positions identify recalled and omitted turns.
 This is not semantic retrieval or a guarantee of correction precedence.
+
+`bounded_recall.py` is an independent bounded retrieval alternative:
+explicit page and character limits, recent complete turns, newest-first
+lexical candidates, and at most 18 tokenizer calls per selection.
+It returns included and omitted positions and rejects oversized recent
+context. Synthetic tests do not establish semantic recall or model speed.
