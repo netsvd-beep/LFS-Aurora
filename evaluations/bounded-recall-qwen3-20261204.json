@@ -1,0 +1,58 @@
+{
+  "model": "Qwen3-4B-Q4_K_M",
+  "context_capacity": 2048,
+  "completion_reserve": 128,
+  "synthetic_turns": 82,
+  "tested_commit": "626b2bc58d2f450406ed59071728cca284694417",
+  "cases": [
+    {
+      "query": "Какой порт стенда Вега?",
+      "answer": "7456.",
+      "positions": [
+        0,
+        1,
+        79,
+        80,
+        81
+      ],
+      "calls": 3,
+      "chars": 8697,
+      "tokens": 1445,
+      "actual": 1445,
+      "passed": true
+    },
+    {
+      "query": "Какой цвет корпуса стенда Вега?",
+      "answer": "Зелёный.",
+      "positions": [
+        0,
+        1,
+        79,
+        80,
+        81
+      ],
+      "calls": 3,
+      "chars": 8721,
+      "tokens": 1446,
+      "actual": 1446,
+      "passed": true
+    },
+    {
+      "query": "Какой вес стенда Вега?",
+      "answer": "НЕИЗВЕСТНО.",
+      "positions": [
+        0,
+        1,
+        79,
+        80,
+        81
+      ],
+      "calls": 3,
+      "chars": 8694,
+      "tokens": 1444,
+      "actual": 1444,
+      "passed": true
+    }
+  ],
+  "limitations": "Three synthetic heuristic checks; no baseline comparison, no production integration."
+}

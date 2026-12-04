@@ -94,3 +94,12 @@ explicit page and character limits, recent complete turns, newest-first
 lexical candidates, and at most 18 tokenizer calls per selection.
 It returns included and omitted positions and rejects oversized recent
 context. Synthetic tests do not establish semantic recall or model speed.
+
+### Local model evaluation (2026-12-04)
+
+The bounded recall prototype was exercised with Qwen3-4B-Q4_K_M on
+82 synthetic turns, a 2048-token context and 128-token completion reserve.
+Three checks passed: corrected port, unchanged color and unknown weight.
+Measured prompt tokens matched generation usage in all three cases.
+See [evaluation results](evaluations/bounded-recall-qwen3-20261204.json).
+This small evaluation does not establish general recall accuracy or speedup.
