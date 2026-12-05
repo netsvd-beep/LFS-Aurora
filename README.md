@@ -103,3 +103,9 @@ Three checks passed: corrected port, unchanged color and unknown weight.
 Measured prompt tokens matched generation usage in all three cases.
 See [evaluation results](evaluations/bounded-recall-qwen3-20261204.json).
 This small evaluation does not establish general recall accuracy or speedup.
+
+Optional `followups=True` retains an adjacent explicitly marked correction
+with a recalled turn, atomically within the existing budget. This is a
+Russian/English lexical heuristic, not semantic reference resolution.
+It may omit both turns when the group cannot fit. Six synthetic regression
+tests compare the previous behavior and the opt-in mode.

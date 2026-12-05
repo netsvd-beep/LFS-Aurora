@@ -5,7 +5,7 @@ from context_budget import Turn, recent_context
 
 def bounded_recall(scope, history, system, current, count, limit, reserve,
                    page_limit=100, char_limit=120000, prompt_chars=24000,
-                   recent=3, older=8):
+                   recent=3, older=8, followups=False):
     """Return prompt, included positions, omitted positions and counter calls.
 
     Caller authenticates scope and supplies a model-specific counter.
@@ -15,6 +15,8 @@ def bounded_recall(scope, history, system, current, count, limit, reserve,
                              (prompt_chars,1,120000),(recent,1,12),(older,0,16)):
         if type(value) is not int or not low <= value <= high:
             raise ValueError("invalid retrieval bound")
+    if type(followups) is not bool:
+        raise ValueError("invalid followups flag")
     rows = list(islice(history, page_limit+1))
     if len(rows)>page_limit:
         raise ValueError("page limit exceeded")
@@ -63,13 +65,22 @@ def bounded_recall(scope, history, system, current, count, limit, reserve,
     words=lambda s:set(re.findall(r"[^\W_]+",s.casefold()))
     query=words(current)
     candidates=0
-    for row in reversed(rows[:-recent]):
+    for index in range(len(rows)-recent-1, -1, -1):
+        row=rows[index]
         if candidates>=older:
             break
         if not query & words(row.user+" "+row.assistant):
             continue
         candidates+=1
-        trial=sorted(selected+[row],key=lambda r:r.position)
+        group=[row]
+        # Preserve an adjacent explicit correction as evidence, not as a
+        # verified fact. Never cross the supplied scoped page.
+        if followups and index+1<len(rows):
+            successor=rows[index+1]
+            if re.match(r"(?i)^\s*(?:нет\b|исправление\b|поправка\b|no\b|correction\b|actually\b)",successor.user):
+                group.append(successor)
+        merged={r.position:r for r in selected+group}
+        trial=sorted(merged.values(),key=lambda r:r.position)
         result=attempt(trial)
         if result is not None:
             selected,payload=trial,result
